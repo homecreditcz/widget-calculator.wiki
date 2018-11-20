@@ -22,7 +22,13 @@ Přidat tlačítko (či obdobný prvek) "Nákup na splátky", které vyvolá pro
 
 Naimplementovat pomocnou funkci `showCalc()`, která zjistí potřebné údaje a zavolá dodanou funkci `showHcCalc(productSetCode, price, downPayment, fixDownPayment, dataCalculatorBaseUrl, apiKey, processCalcResult);`
 
-
+- `productSetCode` - konstanta dodaná HC (*pro testy **COCHCONL***)
+- `price` - cena daného zboží (košíku)
+- `downPayment` - hodnota akontace; může být 0
+- `fixDownPayment` – vypnutí podpory volitelné akontace
+- `dataCalculatorBaseUrl` – pevně daná URL dodaná HC, např.: `https://eshop.example.com/`
+- `apiKey` – API klíč, konstanta dodaná HC (*pro testy **calculator_test_key***)
+- `processCalcResult` - JS funkce, která se zavolá, když si zákazník zvolí některou z nabízených možností splácení.
 
 ```javascript
 // helper function example
@@ -37,3 +43,74 @@ function showCalc() {
 }
 ```
 
+### 3. Implementovat funkci processCalcResult
+
+Naimplementovat funkci processCalcResult(calcResult, která zpracuje výsledky z kalkulačky. Typicky uloží údaje pro pozdější použití a přesune zákazníka do Košíku. Příklad objektu calcResult, který je funkci předán jako parametr:
+
+```javascript
+function processCalcResult(calcResult) {
+console.log(calcResult);
+// store the values ...
+// go to basket ...
+} 
+
+// calcResult object example:
+{
+ annualInterestRate: 19.97,
+ creditAmount: 1300000, // minor units
+ creditTotalRepay: 1554000, // minor units
+ preferredDownPayment: 100000, // minor units
+ legalLine: "Každou žádost posuzujeme...",
+ preferredInstallment: 129500, // minor units
+ productCode: "COCONL12",
+ annualPercentageRate: 22,
+ preferredMonths: 12
+}
+```
+
+### 4. Importovat styly a fonty
+
+Naimportovat styly a fonty pro danou html stránku.
+
+```html
+<head>
+  <link rel="stylesheet" href="hc-calc/style/style.css">
+  
+  <!-- Typekit Acumin Pro font initialization -->
+  <script src="https://use.typekit.net/mxi3qpt.js"></script>
+  <script>try { Typekit.load({ async: true }); } catch (e) { }</script>
+  ...
+</head>
+
+```
+
+### 5. Importovat skripty kalkulačky
+
+```html
+<script src="hc-calc/js/resize.js"></script>
+<script src="hc-calc/js/appLoader.js"></script>
+```
+
+### 6. Vložit container kalkulačky do body
+
+Vložit container kalkulačky do <body> html stránky.
+
+```html
+<div id="hc-calc-container">
+ <div id="hc-calc-modal" class="hc-modal" role="dialog" style="display: none">
+   <div class="hc-modal__dialog">
+     <div class="hc-modal__content">
+       <div id="hc-modal-header" class="hc-modal__header">
+         <a id="hc-close-button" href="JavaScript:void(0)" class="hc-modal__close" 
+             onclick="document.getElementById('hc-calc-modal').style.display = 'none'"></a>
+         <div class="hc-modal__logo">
+           <img src="hc-calc/img/logo.svg" alt="logo" />
+         </div>
+         <div class="hc-modal__title">NÁKUP NA SPLÁTKY</div>
+       </div>
+       <div id="hc-calculator-wrapper" class="hc-modal-body" ></div>
+     </div>
+   </div>
+ </div>
+</div>
+```
