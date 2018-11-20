@@ -29,4 +29,4 @@ Na produkci existují 3 hlavní způsoby, jak implementovat kalkulačku splátek
 
  
 
-*Případné chyby z produkčního prostředí, prosím, hlásit skrz [helpdesk@homecredit.cz](mailto:helpdesk@homecredit.cz).
+*Případné chyby z produkčního prostředí, prosím, hlásit skrz* [helpdesk@homecredit.cz](mailto:helpdesk@homecredit.cz).
