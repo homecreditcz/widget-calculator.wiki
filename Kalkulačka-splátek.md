@@ -43,9 +43,9 @@ function showCalc() {
 }
 ```
 
-### 3. Implementovat funkci processCalcResult
+### 3. Implementovat funkci `processCalcResult`
 
-Naimplementovat funkci processCalcResult(calcResult, která zpracuje výsledky z kalkulačky. Typicky uloží údaje pro pozdější použití a přesune zákazníka do Košíku. Příklad objektu calcResult, který je funkci předán jako parametr:
+Naimplementovat funkci `processCalcResult(calcResult)`, která zpracuje výsledky z kalkulačky. Typicky uloží údaje pro pozdější použití a přesune zákazníka do Košíku. Příklad objektu **calcResult**, který je funkci předán jako parametr:
 
 ```javascript
 function processCalcResult(calcResult) {
@@ -93,7 +93,7 @@ Naimportovat styly a fonty pro danou html stránku.
 
 ### 6. Vložit container kalkulačky do body
 
-Vložit container kalkulačky do <body> html stránky.
+Vložit container kalkulačky do `<body>` html stránky.
 
 ```html
 <div id="hc-calc-container">
