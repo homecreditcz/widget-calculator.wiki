@@ -1,16 +1,14 @@
-# Kalkulačka splátek – varianta javascriptový widget
-
-## Instalace software Kalkulačky
+# Instalace kalkulačního widgetu
 
 Vlastní kód kalkulačky je třeba nahrát na webový server. Jedná se o soubory JS, styly a ikony v adresáři hc-calc. Webový server je třeba nakonfigurovat tak, aby požadavky na soubory v dané cestě (pod `/hc-calc/*`) korektně obsluhoval, a to včetně korektních hlaviček Content-type.
 
 Příklad: <https://eshop.example.com/hc-calc/js/app.js>
 
-## Úprava webových stránek e-shopu
+# Úprava webových stránek e-shopu
 
 Na stránku s produkty, u kterých si zákazník může zvolit nákup na splátky, je třeba postupovat v následujících krocích.
 
-### 1. Přidat tlačítko
+## 1. Přidat tlačítko
 
 Přidat tlačítko (či obdobný prvek) "Nákup na splátky", které vyvolá pro dané zboží kalkulačku. HTML element bude mít nastaveno zpracování události onClick - spuštění pomocné funkce showCalc.
 
@@ -18,7 +16,7 @@ Přidat tlačítko (či obdobný prvek) "Nákup na splátky", které vyvolá pro
 <button onclick="showCalc()">Nákup na splátky</button>
 ```
 
-### 2. Naimplementovat pomocnou funkci `showCalc()`
+## 2. Naimplementovat pomocnou funkci `showCalc()`
 
 Naimplementovat pomocnou funkci `showCalc()`, která zjistí potřebné údaje a zavolá dodanou funkci `showHcCalc(productSetCode, price, downPayment, fixDownPayment, dataCalculatorBaseUrl, apiKey, processCalcResult);`
 
@@ -43,7 +41,7 @@ function showCalc() {
 }
 ```
 
-### 3. Implementovat funkci `processCalcResult`
+## 3. Implementovat funkci `processCalcResult`
 
 Naimplementovat funkci `processCalcResult(calcResult)`, která zpracuje výsledky z kalkulačky. Typicky uloží údaje pro pozdější použití a přesune zákazníka do Košíku. Příklad objektu **calcResult**, který je funkci předán jako parametr:
 
@@ -68,7 +66,7 @@ console.log(calcResult);
 }
 ```
 
-### 4. Importovat styly a fonty
+## 4. Importovat styly a fonty
 
 Naimportovat styly a fonty pro danou html stránku.
 
@@ -84,14 +82,14 @@ Naimportovat styly a fonty pro danou html stránku.
 
 ```
 
-### 5. Importovat skripty kalkulačky
+## 5. Importovat skripty kalkulačky
 
 ```html
 <script src="hc-calc/js/resize.js"></script>
 <script src="hc-calc/js/appLoader.js"></script>
 ```
 
-### 6. Vložit container kalkulačky do body
+## 6. Vložit container kalkulačky do body
 
 Vložit container kalkulačky do `<body>` html stránky.
 
